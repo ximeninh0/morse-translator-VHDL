@@ -1,0 +1,25 @@
+LIBRARY ieee ;
+USE ieee.std_logic_1164.all ;
+ENTITY D_3TO8 IS
+	PORT ( ENTRADA : IN STD_LOGIC_VECTOR(2 DOWNTO 0) ;		--Entrada de Dados no Registrador
+			 ENABLE : IN STD_LOGIC;			--Enable, Clock e reset
+			 SAIDA : OUT STD_LOGIC_VECTOR(7 DOWNTO 0));	-- Saída dos dados
+END D_3TO8 ;
+
+ARCHITECTURE Behavior OF D_3TO8 IS
+SIGNAL CDG : STD_LOGIC_VECTOR(3 DOWNTO 0);
+BEGIN
+				CDG <= ENABLE & ENTRADA;
+				WITH CDG SELECT
+					SAIDA <= "01000100" WHEN "1100",
+					"01000111" WHEN "1110",
+					"01001011" WHEN "1101",
+					"01010010" WHEN "1010",
+					"01010011" WHEN "1000",
+					"01010101" WHEN "1001",
+					"01010111" WHEN "1011",
+					"01001111" WHEN "1111",
+					"00000000" WHEN OTHERS;
+					
+
+END Behavior ;

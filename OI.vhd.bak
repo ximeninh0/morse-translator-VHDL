@@ -1,0 +1,198 @@
+library ieee;
+use ieee.std_logic_1164.all;
+USE ieee.STD_LOGIC_unsigned.ALL;
+USE work.CPU_Package.all;
+
+entity main is
+  port(
+    SW: in std_logic_vector(17 downto 0); -- Definição dos interruptores, para DATA: SW 14 ATÉ SW 17, para OP: SW0 ATÉ SW2
+	 KEY : IN STD_LOGIC_VECTOR (3 DOWNTO 0); -- Definição dos botões, para ENABLE(Confirma): KEY0, para RESET: KEY1
+	 Clock_50 : in std_logic;					  -- Definição do CLOCK que será vinculado ao clock da placa DE2-115
+    Done: out std_logic;						  -- Saída 'Done' que sinaliza quando uma operação é concluída
+	 Hex0 : out std_logic_vector(0 to 6);	  -- Saídas para os displays de 7 segmentos
+	 Hex1 : out std_logic_vector(0 to 6);
+	 Hex2 : out std_logic_vector(0 to 6);
+	 HEX3 : OUT STD_LOGIC_VECTOR(0 TO 6);
+	 LEDR : OUT STD_LOGIC_vector(17 downto 0); -- Definição dos LEDs utilizados para amostragem de DATA e OP
+	 LEDG : OUT STD_LOGIC_VECTOR (8 DOWNTO 0);  -- Definição dos Leds utilizados para amostragem 
+	 LCD_DATA : out STD_LOGIC_VECTOR(7 DOWNTO 0);
+	 LCD_RW : OUT STD_LOGIC;
+	 LCD_EN : OUT STD_LOGIC;
+	 LCD_RS: OUT STD_LOGIC
+  );
+end entity main;
+
+architecture bhv of main is
+TYPE state_type IS (IDLE_CLEAR1,IDLE_CLEAR2,IDLE,MSG1,MSG2_EN);	-- Definição dos Estados
+SIGNAL ESTADO : State_type := IDLE_CLEAR1;																								-- ESTADO define o Estato configurado para a máquina de estados
+SIGNAL PASSAR,PASSAR2, RESET : STD_LOGIC;
+CONSTANT max: INTEGER := 50000;
+CONSTANT half: INTEGER := max/2;
+SIGNAL clockticks: INTEGER RANGE 0 TO max;
+SIGNAL clock: STD_LOGIC;
+SIGNAL letra : STD_LOGIC;
+SUBTYPE ascii IS STD_LOGIC_VECTOR(7 DOWNTO 0);
+TYPE CadeiaCaract IS array (1 to 16) OF ascii;
+CONSTANT Linha_1 : CadeiaCaract := (x"20",x"20",x"48",x"45",x"4C",x"4C",x"4F",x"20",x"57",x"4F",x"52",x"4C",x"44",x"21",x"20",x"20");
+SIGNAL conteiro: INTEGER:=1;
+--SIGNAL Clock_50 : std_logic;
+BEGIN
+
+		--LCD_DATA(7 DOWNTO 0) <= SW(7 DOWNTO 0);
+		LEDR(7 DOWNTO 0) <= NOT LCD_DATA (7 DOWNTO 0);
+		--LCD_RW <= SW(17);
+		--LCD_EN <= SW(16);
+		--LCD_RS <= SW(15);
+		
+		LEDR(17) <= NOT LCD_RW;
+		LEDR(16) <= NOT LCD_EN;
+		LEDR(15) <= NOT LCD_RS;
+		RESET <= KEY(1);
+		PASSAR <= NOT KEY(0);
+		PASSAR2 <= NOT KEY (2);
+
+
+PROCESS (clock,RESET)
+BEGIN
+	IF RESET = '0' THEN
+	ESTADO <= IDLE_CLEAR1;
+
+	ELSIF (clock'EVENT AND clock = '1') THEN
+	CASE ESTADO IS 
+		WHEN IDLE_CLEAR1 =>
+		ESTADO <= IDLE_CLEAR2;
+		
+		WHEN IDLE_CLEAR2 =>
+		ESTADO <= IDLE;
+		
+		WHEN IDLE =>
+		IF PASSAR = '1' THEN ESTADO <= MSG1;
+--			CASE letra IS
+--				WHEN '0' => ESTADO <= MSG1;
+--				WHEN '1' => ESTADO <= MSG1_2;
+--				WHEN OTHERS => ESTADO <= IDLE;
+--			END CASE;
+		ELSE ESTADO <= IDLE;
+		END IF;
+		
+		WHEN MSG1 =>
+		ESTADO <= MSG2_EN;
+		
+		WHEN MSG2_EN =>
+		IF conteiro + 1<= 16 THEN ESTADO <= MSG1;
+		ELSE ESTADO <= IDLE;
+		END IF;
+		
+--		WHEN MSG1_2 =>
+--		ESTADO <= MSG2_1EN;
+		
+--		WHEN MSG2_1EN =>
+--		IF PASSAR2 ='1' THEN ESTADO <= IDLE;
+--		ELSE ESTADO <= MSG2_1EN;
+--		END IF;
+		
+		END CASE;
+	END IF;
+END PROCESS;
+
+PROCESS (ESTADO)
+BEGIN
+	CASE ESTADO IS
+		WHEN IDLE_CLEAR1 =>
+				LCD_DATA <= "00000001";
+				LCD_EN <= '1';
+				LCD_RW <= '0';
+				LCD_RS <= '0';
+				
+		WHEN IDLE_CLEAR2 =>
+				LCD_EN <= '0';
+				LCD_RW <= '0';
+				LCD_RS <= '0';
+			
+		WHEN IDLE =>
+				LCD_EN <= '0';
+				LCD_RW <= '0';
+				LCD_RS <= '0';
+				conteiro <= 1;
+			
+			
+		WHEN MSG1 =>
+				LCD_DATA <= Linha_1(conteiro);
+				LCD_EN <= '1';
+				LCD_RW <= '0';
+				LCD_RS <= '1';
+				
+--		WHEN MSG1_2 =>
+--			LCD_DATA <= "01001001";
+--			LCD_EN <= '1';
+--			LCD_RW <= '0';
+--			LCD_RS <= '1';
+				
+		WHEN MSG2_EN =>
+				LCD_EN <= '0'; 
+				LCD_RW <= '0';
+				LCD_RS <= '1';
+				conteiro <= conteiro + 1;
+				
+--		WHEN MSG2_1EN =>
+--				LCD_EN <= '0'; 
+--				LCD_RW <= '0';
+--				LCD_RS <= '1';
+--			
+			END CASE;
+END PROCESS;
+															
+  			  	with LCD_DATA(3 DOWNTO 0) select					-- Atrelando R1 ao Display de 7 segmentos HEX0
+					HEX0 <= "0000001" when "0000",
+					"1001111" when "0001",
+					"0010010" when "0010",
+					"0000110" when "0011",
+					"1001100" when "0100",
+					"0100100" when "0101",
+					"0100000" when "0110",
+					"0001111" when "0111",
+					"0000000" when "1000",
+					"0000100" when "1001",
+					"0001000" when "1010",
+					"1100000" when "1011",
+					"0110001" when "1100",
+					"1000010" when "1101",
+					"0110000" when "1110",
+					"0111000" when "1111",
+					"1111111" when others;
+					
+  			  	with LCD_DATA(7 DOWNTO 4) select					-- Atrelando R2 ao Display de 7 segmentos HEX1
+					HEX1 <= "0000001" when "0000",
+					"1001111" when "0001",
+					"0010010" when "0010",
+					"0000110" when "0011",
+					"1001100" when "0100",
+					"0100100" when "0101",
+					"0100000" when "0110",
+					"0001111" when "0111",
+					"0000000" when "1000",
+					"0000100" when "1001",
+					"0001000" when "1010",
+					"1100000" when "1011",
+					"0110001" when "1100",
+					"1000010" when "1101",
+					"0110000" when "1110",
+					"0111000" when "1111",
+					"1111111" when others;
+					
+
+    ClockDivide: PROCESS
+            BEGIN
+            WAIT UNTIL CLOCK_50'EVENT and CLOCK_50 = '1';
+            IF clockticks < max THEN
+                clockticks <= clockticks + 1;
+            ELSE
+                clockticks <= 0;
+            END IF;
+            IF clockticks < half THEN
+                clock <= '0';
+            ELSE
+                clock <= '1';
+            END IF;
+        END PROCESS;
+end bhv;
