@@ -4,7 +4,7 @@ JedecChain;
 	DefaultMfr(6E);
 
 	P ActionCode(Cfg)
-		Device PartName(EP4CE115F29) Path("C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/output_files/") File("OI.sof") MfrSpec(OpMask(1));
+		Device PartName(EP4CE115F29) Path("C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/output_files/") File("OI.sof") MfrSpec(OpMask(1));
 
 ChainEnd;
 

@@ -24,12 +24,12 @@ entity main is
 end entity main;
 
 architecture bhv of main is
-TYPE state_type IS (IDLE_CLEAR1, IDLE_CLEAR2, IDLE, MAIN_MORSE,PONTO1,PONTO2,TRACO,SOMA_CONT,GUARDA_VALOR,
-						  HABILITAR_DECODER,DESABILITAR_DECODER,REGISTRAR,ENVIAR1,ENVIAR2,TRAVA_BACK,BACK_STATE, SPACE, 
+TYPE state_type IS (IDLE_CLEAR1, IDLE_CLEAR2, IDLE, MAIN_MORSE,PONTO1,PONTO2,TRACO,SOMA_CONT,GUARDA_VALOR, TRAVA_SINAL,
+						  HABILITAR_DECODER,DESABILITAR_DECODER,SHOW_LETTER,SHOW_LETTER_EN,SHOW_LETTER_RETURN,TRAVA_BACK,BACK_STATE, SPACE, 
 						  SHIFT, SHIFT2, SHIFT_EN, SHIFT2_EN); 												--Todos estados utilizados
 SIGNAL ESTADO : State_type := IDLE_CLEAR1;
 															-- Sinal estado (começa em IDLE_CLEAR1)
-SIGNAL PONTO_TRACO, SINAL_MORSE,CONFIRMA,ATIVAR,RESET,PASSOU,BACKSPACE : STD_LOGIC;			-- Sinais de travamento de estado
+SIGNAL PONTO_TRACO, SINAL_MORSE,CONFIRMA,ATIVAR,RESET,BACKSPACE : STD_LOGIC;			-- Sinais de travamento de estado
 SIGNAL REG_DATA_IN,REG_DATA_OUT : STD_LOGIC_VECTOR(7 DOWNTO 0);
 SIGNAL R_IN,R_OUT,D1_EN,D2_EN,D3_EN,D4_EN : STD_LOGIC;
 SIGNAL D1_DATA_OUT,D2_DATA_OUT,D3_DATA_OUT,D4_DATA_OUT : STD_LOGIC_VECTOR(7 DOWNTO 0);
@@ -41,11 +41,9 @@ SIGNAL clockticks: INTEGER RANGE 0 TO max;		-- Conta cada ciclo do clock de entr
 SIGNAL clock: STD_LOGIC;								-- Clock instanciado
 
 SUBTYPE ascii IS STD_LOGIC_VECTOR(7 DOWNTO 0);	-- Este subtipo representa cada código inserido num array que será varrido pelo contador
-SUBTYPE MORSE IS STD_LOGIC_VECTOR(3 DOWNTO 0);
-TYPE CDG_MORSE IS ARRAY (1 TO 4) OF MORSE;
 TYPE init IS ARRAY (1 TO 4) OF ascii;				-- Códigos de iniciação no display
 CONSTANT CDG_iniciacao : init:= (x"06",x"0E",x"38",x"01");		-- Códigos para iniciar a placa
-SIGNAL CODIGO_MORSE : STD_LOGIC_VECTOR(1 TO 4);
+SIGNAL CODIGO_MORSE,PASSOU : STD_LOGIC_VECTOR(1 TO 4):= "0000";
 SIGNAL conteiro: INTEGER:=1;							-- Contador que varre as instruções que vâo para o LCD_DATA
 SIGNAL BUSS : STD_LOGIC_VECTOR(7 DOWNTO 0);
 BEGIN
@@ -54,13 +52,18 @@ BEGIN
 		LEDR(17) <= NOT LCD_RW;
 		LEDR(16) <= NOT LCD_EN;
 		LEDR(15) <= NOT LCD_RS;
+		LEDR(3) <= PASSOU(1);
+		LEDR(2) <= PASSOU(2);
+		LEDR(1) <= PASSOU(3);
+		LEDR(0) <= PASSOU(4);
+
+		ATIVAR <= SW(0);
+
 		BACKSPACE <= NOT KEY(1);
 		SINAL_MORSE <= NOT KEY(3);
 		RESET <= KEY(0);
 		CONFIRMA <= NOT KEY(2);
-		ATIVAR <= SW(0);
-		LEDR(9) <= clock;
-		
+
 REGISTRADOR_instance : REG PORT MAP (BUSS,R_IN,RESET,clock,REG_DATA_OUT);
 BUFFER_TRI_STATE_REG_instance : buff_tri PORT MAP (REG_DATA_OUT,R_OUT,BUSS);
 BUFFER_TRI_STATE_D1_instance : buff_tri PORT MAP (D1_DATA_OUT,D1_OUT,BUSS);
@@ -72,8 +75,7 @@ DECODER_1TO8_instance : D_1TO8 PORT MAP (CODIGO_MORSE(1), D1_EN, D1_DATA_OUT);
 DECODER_2TO8_instance : D_2TO8 PORT MAP (CODIGO_MORSE(1 TO 2), D2_EN, D2_DATA_OUT);
 DECODER_3TO8_instance : D_3TO8 PORT MAP (CODIGO_MORSE(1 TO 3), D3_EN, D3_DATA_OUT);
 DECODER_4TO8_instance : D_4TO8 PORT MAP (CODIGO_MORSE(1 TO 4), D4_EN, D4_DATA_OUT);
-LEDR(14) <= PASSOU;
-LEDR (7 DOWNTO 0) <= BUSS(7 DOWNTO 0);
+
 PROCESS (clock,RESET)
 BEGIN
 	IF RESET = '0' THEN
@@ -82,146 +84,159 @@ BEGIN
 	ELSIF (clock'EVENT AND clock = '1') THEN
 	CASE ESTADO IS
 		WHEN IDLE_CLEAR1 =>
-				LCD_DATA <= CDG_iniciacao(conteiro);
-				LCD_EN <= '1';
-				LCD_RW <= '0';
-				LCD_RS <= '0';
-				D2_EN <= '0'; D2_OUT <= '0';
-				D3_EN <= '0'; D3_OUT <= '0';
-				D4_EN <= '0'; D4_OUT <= '0';
-				R_IN <='0';     R_OUT <= '0';
-				PASSOU <= '0';
+			LCD_DATA <= CDG_iniciacao(conteiro);
+			LCD_EN <= '1';
+			LCD_RW <= '0';
+			LCD_RS <= '0';
+			D2_EN <= '0'; D2_OUT <= '0';
+			D3_EN <= '0'; D3_OUT <= '0';
+			D4_EN <= '0'; D4_OUT <= '0';
+			R_IN <='0';     R_OUT <= '0';
+			PASSOU <= "0000";
 		ESTADO <= IDLE_CLEAR2;
 		
 		WHEN IDLE_CLEAR2 =>
-				LCD_EN <= '0';
-				LCD_RW <= '0';
-				LCD_RS <= '0';
+			LCD_EN <= '0';
+			LCD_RW <= '0';
+			LCD_RS <= '0';
 				
-		conteiro <= conteiro + 1;
-		IF conteiro < 4 THEN ESTADO <= IDLE_CLEAR1;
-		ELSE ESTADO <= IDLE;
+			conteiro <= conteiro + 1;
+			
+			IF conteiro < 4 THEN ESTADO <= IDLE_CLEAR1;
+			ELSE ESTADO <= IDLE;
 		END IF;
 		
 		WHEN IDLE =>
-				LCD_EN <= '1';
-				LCD_RW <= '0';
-				LCD_RS <= '0';
-		conteiro <= 1;
-		IF ATIVAR = '1' THEN ESTADO <= MAIN_MORSE;
-		ELSIF BACKSPACE = '1' THEN ESTADO <= BACK_STATE;
-		ELSE ESTADO <= IDLE;
-		END IF;
+			LCD_EN <= '1';
+			LCD_RW <= '0';
+			LCD_RS <= '0';
+			
+			PASSOU(conteiro) <= '0';
+		
+			conteiro <= 1;
+			IF ATIVAR = '1' THEN ESTADO <= MAIN_MORSE;
+				ELSIF BACKSPACE = '1' THEN ESTADO <= BACK_STATE;
+			ELSE ESTADO <= IDLE;
+			END IF;
 		
 		
 		WHEN MAIN_MORSE =>
-		IF SINAL_MORSE = '1' THEN ESTADO <= PONTO1;
-		ELSIF CONFIRMA = '1' THEN ESTADO <= HABILITAR_DECODER;
-		ELSIF ATIVAR = '0' THEN ESTADO <= IDLE;
-		ELSE ESTADO <= MAIN_MORSE;
-		END IF;
+			PASSOU(conteiro) <= '1';
+			IF SINAL_MORSE = '1' THEN ESTADO <= PONTO1;
+				ELSIF CONFIRMA = '1' THEN ESTADO <= HABILITAR_DECODER;
+					ELSIF ATIVAR = '0' THEN ESTADO <= IDLE;
+			ELSE ESTADO <= MAIN_MORSE;
+			END IF;
 		
 		WHEN PONTO1 =>
-		PONTO_TRACO <= '0';
-		IF SINAL_MORSE = '0' THEN ESTADO <= GUARDA_VALOR;
-		ELSE ESTADO <= PONTO2;
-		END IF;
+			PASSOU(conteiro) <= '0';
+
+			PONTO_TRACO <= '0';
+			IF SINAL_MORSE = '0' THEN ESTADO <= GUARDA_VALOR;
+			ELSE ESTADO <= PONTO2;
+			END IF;
 
 		WHEN PONTO2=>
-		PONTO_TRACO <= '0';
-		IF SINAL_MORSE = '0' THEN ESTADO <= GUARDA_VALOR;
-		ELSE ESTADO <= TRACO;
-		END IF;
+			PASSOU(conteiro) <= '1';
+
+			PONTO_TRACO <= '0';
+			IF SINAL_MORSE = '0' THEN ESTADO <= GUARDA_VALOR;
+			ELSE ESTADO <= TRACO;
+			END IF;
 		
 		WHEN TRACO =>
-		PONTO_TRACO <= '1';
-		IF SINAL_MORSE = '0' THEN ESTADO <= GUARDA_VALOR;
-		ELSE ESTADO <= TRACO;
-		END IF;
-		
+			PASSOU(conteiro) <= '0';
+
+			PONTO_TRACO <= '1';
+		ESTADO <= TRAVA_SINAL;
+			
+		WHEN TRAVA_SINAL =>
+			PASSOU(conteiro) <= '1';
+			
+			IF SINAL_MORSE = '0' THEN ESTADO <= GUARDA_VALOR;
+			ELSE ESTADO <= TRAVA_SINAL;
+			END IF;
 		WHEN GUARDA_VALOR =>
-		CODIGO_MORSE(conteiro) <= PONTO_TRACO;
-		ESTADO <= SOMA_CONT;
+			CODIGO_MORSE(conteiro) <= PONTO_TRACO;
+			ESTADO <= SOMA_CONT;
 		
 		WHEN SOMA_CONT =>
-		conteiro <= conteiro + 1;
-		ESTADO <= MAIN_MORSE;
+			PASSOU(conteiro)<= CODIGO_MORSE(conteiro);
+			
+			conteiro <= conteiro + 1;
+			ESTADO <= MAIN_MORSE;
 		
 		WHEN HABILITAR_DECODER =>
-		R_IN <= '1';
-		
-			 IF conteiro = 2 THEN
-				  PASSOU <= '0';
+			R_IN <= '1';
+			PASSOU <= "0000";
+			IF conteiro = 2 THEN
+			  D1_EN <= '1';
+			  D1_OUT <= '1';
 
-				  D1_EN <= '1';
-				  D1_OUT <= '1';
+			  D3_EN <= '0';
+			  D3_OUT <= '0';
+			  D4_EN <= '0';
+			  D4_OUT <= '0';
+			  
+			ELSIF conteiro = 3 THEN
+			  D2_EN <= '1';
+			  D2_OUT <= '1';
 
-				  D3_EN <= '0';
-				  D3_OUT <= '0';
-				  D4_EN <= '0';
-				  D4_OUT <= '0';
-				  
-			 ELSIF conteiro = 3 THEN
-				  PASSOU <= '0';
+			  D3_EN <= '0';
+			  D3_OUT <= '0';
+			  D4_EN <= '0';
+			  D4_OUT <= '0';
+			ELSIF conteiro = 4 THEN
+			  D3_EN <= '1';
+			  D3_OUT <= '1';
 
-				  D2_EN <= '1';
-				  D2_OUT <= '1';
-
-				  D3_EN <= '0';
-				  D3_OUT <= '0';
-				  D4_EN <= '0';
-				  D4_OUT <= '0';
-			 ELSIF conteiro = 4 THEN
-				  D3_EN <= '1';
-				  D3_OUT <= '1';
-
-				  D2_EN <= '0';
-				  D2_OUT <= '0';
-				  D4_EN <= '0';
-				  D4_OUT <= '0';
-			 ELSIF conteiro = 5 THEN
-				  D4_EN <= '1';
-				  D4_OUT <= '1';
-				  D2_EN <= '0';
-				  D2_OUT <= '0';
-				  D3_EN <= '0';
-				  D3_OUT <= '0';
-			 END IF;
+			  D2_EN <= '0';
+			  D2_OUT <= '0';
+			  D4_EN <= '0';
+			  D4_OUT <= '0';
+			ELSIF conteiro = 5 THEN
+			  D4_EN <= '1';
+			  D4_OUT <= '1';
+			  D2_EN <= '0';
+			  D2_OUT <= '0';
+			  D3_EN <= '0';
+			  D3_OUT <= '0';
+			END IF;
 		ESTADO <= DESABILITAR_DECODER;
 		
 		WHEN DESABILITAR_DECODER =>
-		PASSOU <= '1';
-		conteiro <= 1;
+			conteiro <= 1;
 
-		D1_EN <= '0'; D1_OUT <= '0';
-		D2_EN <= '0'; D2_OUT <= '0';
-		D3_EN <= '0'; D3_OUT <= '0';
-		D4_EN <= '0'; D4_OUT <= '0';
-		R_IN <= '0';
+			D1_EN <= '0'; D1_OUT <= '0';
+			D2_EN <= '0'; D2_OUT <= '0';
+			D3_EN <= '0'; D3_OUT <= '0';
+			D4_EN <= '0'; D4_OUT <= '0';
+			R_IN <= '0';
 
-		ESTADO <= REGISTRAR;
+		ESTADO <= SHOW_LETTER;
 		
-		WHEN REGISTRAR =>
-		PASSOU <= '0';
-		LCD_EN <= '1';
-		LCD_RW <= '0';
-		LCD_RS <= '1';
-		LCD_DATA <= REG_DATA_OUT;
-		ESTADO <= ENVIAR1;
+		WHEN SHOW_LETTER =>
+			LCD_EN <= '1';
+			LCD_RW <= '0';
+			LCD_RS <= '1';
+			LCD_DATA <= REG_DATA_OUT;
+			
+		ESTADO <= SHOW_LETTER_EN;
 		
-		WHEN ENVIAR1 =>
-		PASSOU <= '1';
-		LCD_EN <= '0';
-		LCD_RW <= '0';
-		LCD_RS <= '1';
+		WHEN SHOW_LETTER_EN =>
+			LCD_EN <= '0';
+			LCD_RW <= '0';
+			LCD_RS <= '1';
 		
-		ESTADO <= ENVIAR2;
+		ESTADO <= SHOW_LETTER_RETURN;
 		
-		WHEN ENVIAR2 =>
-		LCD_EN <= '1';
-		LCD_RW <= '0';
-		LCD_RS <= '0';
+		WHEN SHOW_LETTER_RETURN =>
+			LCD_EN <= '1';
+			LCD_RW <= '0';
+			LCD_RS <= '0';
 		ESTADO <= MAIN_MORSE;
+		
+		
 		
 		WHEN BACK_STATE =>
 			LCD_RS <= '1';
@@ -325,10 +340,6 @@ END PROCESS;
 					"0111000" when 15,
 					"1111111" when others;
 
-				with PONTO_TRACO select
-					HEX3 <= "0000001" when '0',
-					"1001111" when '1',
-					"1111111" when others;
 					
     ClockDivide: PROCESS
             BEGIN

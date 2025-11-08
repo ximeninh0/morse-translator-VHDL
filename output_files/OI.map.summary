@@ -1,12 +1,12 @@
-Analysis & Synthesis Status : Successful - Wed Dec 11 13:15:54 2024
+Analysis & Synthesis Status : Successful - Wed Dec 11 14:39:15 2024
 Quartus Prime Version : 20.1.1 Build 720 11/11/2020 SJ Lite Edition
 Revision Name : OI
 Top-level Entity Name : main
 Family : Cyclone IV E
-Total logic elements : 266
-    Total combinational functions : 255
-    Dedicated logic registers : 106
-Total registers : 106
+Total logic elements : 264
+    Total combinational functions : 254
+    Dedicated logic registers : 107
+Total registers : 107
 Total pins : 90
 Total virtual pins : 0
 Total memory bits : 0

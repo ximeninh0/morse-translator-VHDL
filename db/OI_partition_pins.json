@@ -48,10 +48,6 @@
 					"strict" : false
 				},
 				{
-					"name" : "Hex1[2]",
-					"strict" : false
-				},
-				{
 					"name" : "Hex1[1]",
 					"strict" : false
 				},
@@ -88,22 +84,6 @@
 					"strict" : false
 				},
 				{
-					"name" : "Hex3[5]",
-					"strict" : false
-				},
-				{
-					"name" : "Hex3[4]",
-					"strict" : false
-				},
-				{
-					"name" : "Hex3[3]",
-					"strict" : false
-				},
-				{
-					"name" : "Hex3[0]",
-					"strict" : false
-				},
-				{
 					"name" : "LEDR[0]",
 					"strict" : false
 				},
@@ -117,30 +97,6 @@
 				},
 				{
 					"name" : "LEDR[3]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[4]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[5]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[6]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[7]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[9]",
-					"strict" : false
-				},
-				{
-					"name" : "LEDR[14]",
 					"strict" : false
 				},
 				{
@@ -177,10 +133,6 @@
 				},
 				{
 					"name" : "LCD_DATA[6]",
-					"strict" : false
-				},
-				{
-					"name" : "LCD_DATA[7]",
 					"strict" : false
 				},
 				{

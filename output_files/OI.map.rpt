@@ -1,5 +1,5 @@
 Analysis & Synthesis report for OI
-Wed Dec 11 13:15:54 2024
+Wed Dec 11 14:39:15 2024
 Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
 
 
@@ -15,12 +15,13 @@ Quartus Prime Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
   7. Analysis & Synthesis Resource Utilization by Entity
   8. State Machine - |main|ESTADO
   9. Registers Removed During Synthesis
- 10. General Register Statistics
- 11. Inverted Register Statistics
- 12. Multiplexer Restructuring Statistics (Restructuring Performed)
- 13. Post-Synthesis Netlist Statistics for Top Partition
- 14. Elapsed Time Per Partition
- 15. Analysis & Synthesis Messages
+ 10. Removed Registers Triggering Further Register Optimizations
+ 11. General Register Statistics
+ 12. Inverted Register Statistics
+ 13. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 14. Post-Synthesis Netlist Statistics for Top Partition
+ 15. Elapsed Time Per Partition
+ 16. Analysis & Synthesis Messages
 
 
 
@@ -47,15 +48,15 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +------------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Wed Dec 11 13:15:54 2024       ;
+; Analysis & Synthesis Status        ; Successful - Wed Dec 11 14:39:15 2024       ;
 ; Quartus Prime Version              ; 20.1.1 Build 720 11/11/2020 SJ Lite Edition ;
 ; Revision Name                      ; OI                                          ;
 ; Top-level Entity Name              ; main                                        ;
 ; Family                             ; Cyclone IV E                                ;
-; Total logic elements               ; 266                                         ;
-;     Total combinational functions  ; 255                                         ;
-;     Dedicated logic registers      ; 106                                         ;
-; Total registers                    ; 106                                         ;
+; Total logic elements               ; 264                                         ;
+;     Total combinational functions  ; 254                                         ;
+;     Dedicated logic registers      ; 107                                         ;
+; Total registers                    ; 107                                         ;
 ; Total pins                         ; 90                                          ;
 ; Total virtual pins                 ; 0                                           ;
 ; Total memory bits                  ; 0                                           ;
@@ -164,25 +165,24 @@ https://fpgasoftware.intel.com/eula.
 ;                            ;             ;
 ; Usage by Processor         ; % Time Used ;
 ;     Processor 1            ; 100.0%      ;
-;     Processor 2            ;   0.0%      ;
-;     Processors 3-16        ;   0.0%      ;
+;     Processors 2-16        ;   0.0%      ;
 +----------------------------+-------------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Source Files Read                                                                                                                      ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------+---------+
-; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                               ; Library ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------+---------+
-; OI.vhd                           ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd            ;         ;
-; BUFF_TRI.vhd                     ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd      ;         ;
-; MORSE_PACKAGE.vhd                ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/MORSE_PACKAGE.vhd ;         ;
-; REG.vhd                          ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/REG.vhd           ;         ;
-; D_1TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_1TO8.vhd        ;         ;
-; D_2TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_2TO8.vhd        ;         ;
-; D_3TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_3TO8.vhd        ;         ;
-; D_4TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_4TO8.vhd        ;         ;
-+----------------------------------+-----------------+-----------------+----------------------------------------------------------------------------+---------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                 ;
++----------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type       ; File Name with Absolute Path                                                          ; Library ;
++----------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------+---------+
+; OI.vhd                           ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd            ;         ;
+; BUFF_TRI.vhd                     ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/BUFF_TRI.vhd      ;         ;
+; MORSE_PACKAGE.vhd                ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/MORSE_PACKAGE.vhd ;         ;
+; REG.vhd                          ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd           ;         ;
+; D_1TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_1TO8.vhd        ;         ;
+; D_2TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_2TO8.vhd        ;         ;
+; D_3TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_3TO8.vhd        ;         ;
+; D_4TO8.vhd                       ; yes             ; User VHDL File  ; C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_4TO8.vhd        ;         ;
++----------------------------------+-----------------+-----------------+---------------------------------------------------------------------------------------+---------+
 
 
 +-----------------------------------------------------+
@@ -190,20 +190,20 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+-------+
 ; Resource                                    ; Usage ;
 +---------------------------------------------+-------+
-; Estimated Total logic elements              ; 266   ;
+; Estimated Total logic elements              ; 264   ;
 ;                                             ;       ;
-; Total combinational functions               ; 255   ;
+; Total combinational functions               ; 254   ;
 ; Logic element usage by number of LUT inputs ;       ;
-;     -- 4 input functions                    ; 118   ;
-;     -- 3 input functions                    ; 63    ;
-;     -- <=2 input functions                  ; 74    ;
+;     -- 4 input functions                    ; 105   ;
+;     -- 3 input functions                    ; 71    ;
+;     -- <=2 input functions                  ; 78    ;
 ;                                             ;       ;
 ; Logic elements by mode                      ;       ;
-;     -- normal mode                          ; 202   ;
+;     -- normal mode                          ; 201   ;
 ;     -- arithmetic mode                      ; 53    ;
 ;                                             ;       ;
-; Total registers                             ; 106   ;
-;     -- Dedicated logic registers            ; 106   ;
+; Total registers                             ; 107   ;
+;     -- Dedicated logic registers            ; 107   ;
 ;     -- I/O registers                        ; 0     ;
 ;                                             ;       ;
 ; I/O pins                                    ; 90    ;
@@ -212,70 +212,80 @@ https://fpgasoftware.intel.com/eula.
 ;                                             ;       ;
 ; Maximum fan-out node                        ; clock ;
 ; Maximum fan-out                             ; 83    ;
-; Total fan-out                               ; 1262  ;
-; Average fan-out                             ; 2.33  ;
+; Total fan-out                               ; 1233  ;
+; Average fan-out                             ; 2.28  ;
 +---------------------------------------------+-------+
 
 
-+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                              ;
-+--------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------+-------------+--------------+
-; Compilation Hierarchy Node                 ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                         ; Entity Name ; Library Name ;
-+--------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------+-------------+--------------+
-; |main                                      ; 255 (223)           ; 106 (98)                  ; 0           ; 0            ; 0       ; 0         ; 90   ; 0            ; |main                                       ; main        ; work         ;
-;    |D_3TO8:DECODER_3TO8_instance|          ; 3 (3)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|D_3TO8:DECODER_3TO8_instance          ; D_3TO8      ; work         ;
-;    |D_4TO8:DECODER_4TO8_instance|          ; 6 (6)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|D_4TO8:DECODER_4TO8_instance          ; D_4TO8      ; work         ;
-;    |REG:REGISTRADOR_instance|              ; 8 (8)               ; 8 (8)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|REG:REGISTRADOR_instance              ; REG         ; work         ;
-;    |buff_tri:BUFFER_TRI_STATE_D1_instance| ; 12 (12)             ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|buff_tri:BUFFER_TRI_STATE_D1_instance ; buff_tri    ; work         ;
-;    |buff_tri:BUFFER_TRI_STATE_D2_instance| ; 2 (2)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|buff_tri:BUFFER_TRI_STATE_D2_instance ; buff_tri    ; work         ;
-;    |buff_tri:BUFFER_TRI_STATE_D4_instance| ; 1 (1)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|buff_tri:BUFFER_TRI_STATE_D4_instance ; buff_tri    ; work         ;
-+--------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+---------------------------------------------+-------------+--------------+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                            ;
++-----------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------+-------------+--------------+
+; Compilation Hierarchy Node        ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                ; Entity Name ; Library Name ;
++-----------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------+-------------+--------------+
+; |main                             ; 254 (241)           ; 107 (101)                 ; 0           ; 0            ; 0       ; 0         ; 90   ; 0            ; |main                              ; main        ; work         ;
+;    |D_4TO8:DECODER_4TO8_instance| ; 5 (5)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|D_4TO8:DECODER_4TO8_instance ; D_4TO8      ; work         ;
+;    |REG:REGISTRADOR_instance|     ; 8 (8)               ; 6 (6)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |main|REG:REGISTRADOR_instance     ; REG         ; work         ;
++-----------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+------------------------------------+-------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
 
 Encoding Type:  One-Hot
-+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; State Machine - |main|ESTADO                                                                                                                                                                                                                                                                                                                                                                                                           ;
-+----------------------------+------------------+-----------------+---------------+--------------+--------------+-------------------+-------------------+----------------+----------------+------------------+----------------------------+--------------------------+---------------------+------------------+--------------+---------------+---------------+-------------------+-------------+--------------------+--------------------+
-; Name                       ; ESTADO.SHIFT2_EN ; ESTADO.SHIFT_EN ; ESTADO.SHIFT2 ; ESTADO.SHIFT ; ESTADO.SPACE ; ESTADO.BACK_STATE ; ESTADO.TRAVA_BACK ; ESTADO.ENVIAR2 ; ESTADO.ENVIAR1 ; ESTADO.REGISTRAR ; ESTADO.DESABILITAR_DECODER ; ESTADO.HABILITAR_DECODER ; ESTADO.GUARDA_VALOR ; ESTADO.SOMA_CONT ; ESTADO.TRACO ; ESTADO.PONTO2 ; ESTADO.PONTO1 ; ESTADO.MAIN_MORSE ; ESTADO.IDLE ; ESTADO.IDLE_CLEAR2 ; ESTADO.IDLE_CLEAR1 ;
-+----------------------------+------------------+-----------------+---------------+--------------+--------------+-------------------+-------------------+----------------+----------------+------------------+----------------------------+--------------------------+---------------------+------------------+--------------+---------------+---------------+-------------------+-------------+--------------------+--------------------+
-; ESTADO.IDLE_CLEAR1         ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 0                  ;
-; ESTADO.IDLE_CLEAR2         ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 1                  ; 1                  ;
-; ESTADO.IDLE                ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 1           ; 0                  ; 1                  ;
-; ESTADO.MAIN_MORSE          ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 1                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.PONTO1              ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 1             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.PONTO2              ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 1             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.TRACO               ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 1            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.SOMA_CONT           ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 1                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.GUARDA_VALOR        ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 1                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.HABILITAR_DECODER   ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 1                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.DESABILITAR_DECODER ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 1                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.REGISTRAR           ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 1                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.ENVIAR1             ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 1              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.ENVIAR2             ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 1              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.TRAVA_BACK          ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 1                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.BACK_STATE          ; 0                ; 0               ; 0             ; 0            ; 0            ; 1                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.SPACE               ; 0                ; 0               ; 0             ; 0            ; 1            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.SHIFT               ; 0                ; 0               ; 0             ; 1            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.SHIFT2              ; 0                ; 0               ; 1             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.SHIFT_EN            ; 0                ; 1               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-; ESTADO.SHIFT2_EN           ; 1                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0              ; 0              ; 0                ; 0                          ; 0                        ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
-+----------------------------+------------------+-----------------+---------------+--------------+--------------+-------------------+-------------------+----------------+----------------+------------------+----------------------------+--------------------------+---------------------+------------------+--------------+---------------+---------------+-------------------+-------------+--------------------+--------------------+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |main|ESTADO                                                                                                                                                                                                                                                                                                                                                                                                                                                    ;
++----------------------------+------------------+-----------------+---------------+--------------+--------------+-------------------+-------------------+---------------------------+-----------------------+--------------------+----------------------------+--------------------------+--------------------+---------------------+------------------+--------------+---------------+---------------+-------------------+-------------+--------------------+--------------------+
+; Name                       ; ESTADO.SHIFT2_EN ; ESTADO.SHIFT_EN ; ESTADO.SHIFT2 ; ESTADO.SHIFT ; ESTADO.SPACE ; ESTADO.BACK_STATE ; ESTADO.TRAVA_BACK ; ESTADO.SHOW_LETTER_RETURN ; ESTADO.SHOW_LETTER_EN ; ESTADO.SHOW_LETTER ; ESTADO.DESABILITAR_DECODER ; ESTADO.HABILITAR_DECODER ; ESTADO.TRAVA_SINAL ; ESTADO.GUARDA_VALOR ; ESTADO.SOMA_CONT ; ESTADO.TRACO ; ESTADO.PONTO2 ; ESTADO.PONTO1 ; ESTADO.MAIN_MORSE ; ESTADO.IDLE ; ESTADO.IDLE_CLEAR2 ; ESTADO.IDLE_CLEAR1 ;
++----------------------------+------------------+-----------------+---------------+--------------+--------------+-------------------+-------------------+---------------------------+-----------------------+--------------------+----------------------------+--------------------------+--------------------+---------------------+------------------+--------------+---------------+---------------+-------------------+-------------+--------------------+--------------------+
+; ESTADO.IDLE_CLEAR1         ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 0                  ;
+; ESTADO.IDLE_CLEAR2         ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 1                  ; 1                  ;
+; ESTADO.IDLE                ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 1           ; 0                  ; 1                  ;
+; ESTADO.MAIN_MORSE          ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 1                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.PONTO1              ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 1             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.PONTO2              ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 1             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.TRACO               ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 1            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SOMA_CONT           ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 1                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.GUARDA_VALOR        ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 1                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.TRAVA_SINAL         ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 1                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.HABILITAR_DECODER   ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 1                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.DESABILITAR_DECODER ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 1                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHOW_LETTER         ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 1                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHOW_LETTER_EN      ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 1                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHOW_LETTER_RETURN  ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 1                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.TRAVA_BACK          ; 0                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 1                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.BACK_STATE          ; 0                ; 0               ; 0             ; 0            ; 0            ; 1                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SPACE               ; 0                ; 0               ; 0             ; 0            ; 1            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHIFT               ; 0                ; 0               ; 0             ; 1            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHIFT2              ; 0                ; 0               ; 1             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHIFT_EN            ; 0                ; 1               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
+; ESTADO.SHIFT2_EN           ; 1                ; 0               ; 0             ; 0            ; 0            ; 0                 ; 0                 ; 0                         ; 0                     ; 0                  ; 0                          ; 0                        ; 0                  ; 0                   ; 0                ; 0            ; 0             ; 0             ; 0                 ; 0           ; 0                  ; 1                  ;
++----------------------------+------------------+-----------------+---------------+--------------+--------------+-------------------+-------------------+---------------------------+-----------------------+--------------------+----------------------------+--------------------------+--------------------+---------------------+------------------+--------------+---------------+---------------+-------------------+-------------+--------------------+--------------------+
 
 
-+--------------------------------------------------------------------------------+
-; Registers Removed During Synthesis                                             ;
-+---------------------------------------+----------------------------------------+
-; Register name                         ; Reason for Removal                     ;
-+---------------------------------------+----------------------------------------+
-; LCD_RW~reg0                           ; Stuck at GND due to stuck port data_in ;
-; R_OUT                                 ; Stuck at GND due to stuck port data_in ;
-; D1_OUT                                ; Merged with D1_EN                      ;
-; D2_OUT                                ; Merged with D2_EN                      ;
-; D3_OUT                                ; Merged with D3_EN                      ;
-; D4_OUT                                ; Merged with D4_EN                      ;
-; Total Number of Removed Registers = 6 ;                                        ;
-+---------------------------------------+----------------------------------------+
++------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                 ;
++---------------------------------------+--------------------------------------------+
+; Register name                         ; Reason for Removal                         ;
++---------------------------------------+--------------------------------------------+
+; LCD_RW~reg0                           ; Stuck at GND due to stuck port data_in     ;
+; R_OUT                                 ; Stuck at GND due to stuck port data_in     ;
+; REG:REGISTRADOR_instance|R1[7]        ; Merged with REG:REGISTRADOR_instance|R1[5] ;
+; D1_OUT                                ; Merged with D1_EN                          ;
+; D2_OUT                                ; Merged with D2_EN                          ;
+; D3_OUT                                ; Merged with D3_EN                          ;
+; D4_OUT                                ; Merged with D4_EN                          ;
+; REG:REGISTRADOR_instance|R1[5]        ; Stuck at GND due to stuck port data_in     ;
+; LCD_DATA[7]~reg0                      ; Stuck at GND due to stuck port data_in     ;
+; Total Number of Removed Registers = 9 ;                                            ;
++---------------------------------------+--------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                  ;
++---------------+---------------------------+--------------------------------------------------+
+; Register name ; Reason for Removal        ; Registers Removed due to This Register           ;
++---------------+---------------------------+--------------------------------------------------+
+; R_OUT         ; Stuck at GND              ; REG:REGISTRADOR_instance|R1[5], LCD_DATA[7]~reg0 ;
+;               ; due to stuck port data_in ;                                                  ;
++---------------+---------------------------+--------------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -283,10 +293,10 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 106   ;
-; Number of registers using Synchronous Clear  ; 23    ;
+; Total registers                              ; 107   ;
+; Number of registers using Synchronous Clear  ; 29    ;
 ; Number of registers using Synchronous Load   ; 0     ;
-; Number of registers using Asynchronous Clear ; 21    ;
+; Number of registers using Asynchronous Clear ; 22    ;
 ; Number of registers using Asynchronous Load  ; 0     ;
 ; Number of registers using Clock Enable       ; 57    ;
 ; Number of registers using Preset             ; 0     ;
@@ -298,7 +308,7 @@ Encoding Type:  One-Hot
 +----------------------------------------+---------+
 ; Inverted Register                      ; Fan out ;
 +----------------------------------------+---------+
-; conteiro[0]                            ; 19      ;
+; conteiro[0]                            ; 23      ;
 ; Total number of inverted registers = 1 ;         ;
 +----------------------------------------+---------+
 
@@ -308,10 +318,9 @@ Encoding Type:  One-Hot
 +--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------+
 ; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output           ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------+
-; 4:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |main|conteiro[24]                   ;
+; 4:1                ; 31 bits   ; 62 LEs        ; 31 LEs               ; 31 LEs                 ; Yes        ; |main|conteiro[22]                   ;
 ; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |main|LCD_DATA[0]~reg0               ;
-; 5:1                ; 2 bits    ; 6 LEs         ; 4 LEs                ; 2 LEs                  ; Yes        ; |main|LCD_DATA[5]~reg0               ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; Yes        ; |main|REG:REGISTRADOR_instance|R1[4] ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; Yes        ; |main|REG:REGISTRADOR_instance|R1[6] ;
 ; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |main|D3_EN                          ;
 +--------------------+-----------+---------------+----------------------+------------------------+------------+--------------------------------------+
 
@@ -322,24 +331,24 @@ Encoding Type:  One-Hot
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 90                          ;
-; cycloneiii_ff         ; 106                         ;
-;     CLR               ; 21                          ;
-;     ENA               ; 57                          ;
+; cycloneiii_ff         ; 107                         ;
+;     CLR               ; 22                          ;
+;     ENA               ; 51                          ;
+;     ENA SCLR          ; 6                           ;
 ;     SCLR              ; 23                          ;
 ;     plain             ; 5                           ;
-; cycloneiii_io_obuf    ; 8                           ;
-; cycloneiii_lcell_comb ; 261                         ;
+; cycloneiii_lcell_comb ; 260                         ;
 ;     arith             ; 53                          ;
 ;         2 data inputs ; 53                          ;
-;     normal            ; 208                         ;
+;     normal            ; 207                         ;
 ;         0 data inputs ; 2                           ;
 ;         1 data inputs ; 7                           ;
-;         2 data inputs ; 18                          ;
-;         3 data inputs ; 63                          ;
-;         4 data inputs ; 118                         ;
+;         2 data inputs ; 22                          ;
+;         3 data inputs ; 71                          ;
+;         4 data inputs ; 105                         ;
 ;                       ;                             ;
 ; Max LUT depth         ; 8.00                        ;
-; Average LUT depth     ; 3.75                        ;
+; Average LUT depth     ; 3.85                        ;
 +-----------------------+-----------------------------+
 
 
@@ -358,84 +367,86 @@ Encoding Type:  One-Hot
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 20.1.1 Build 720 11/11/2020 SJ Lite Edition
-    Info: Processing started: Wed Dec 11 13:15:36 2024
+    Info: Processing started: Wed Dec 11 14:38:57 2024
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off OI -c OI
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 16 of the 16 processors detected
 Info (12021): Found 2 design units, including 1 entities, in source file oi.vhd
-    Info (12022): Found design unit 1: main-bhv File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 26
-    Info (12023): Found entity 1: main File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 6
+    Info (12022): Found design unit 1: main-bhv File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 26
+    Info (12023): Found entity 1: main File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 6
 Info (12021): Found 2 design units, including 1 entities, in source file buff_tri.vhd
-    Info (12022): Found design unit 1: buff_tri-Behavior_buffer File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 10
-    Info (12023): Found entity 1: buff_tri File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 3
+    Info (12022): Found design unit 1: buff_tri-Behavior_buffer File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/BUFF_TRI.vhd Line: 10
+    Info (12023): Found entity 1: buff_tri File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/BUFF_TRI.vhd Line: 3
 Info (12021): Found 1 design units, including 0 entities, in source file morse_package.vhd
-    Info (12022): Found design unit 1: MORSE_PACKAGE File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/MORSE_PACKAGE.vhd Line: 4
+    Info (12022): Found design unit 1: MORSE_PACKAGE File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/MORSE_PACKAGE.vhd Line: 4
 Info (12021): Found 2 design units, including 1 entities, in source file reg.vhd
-    Info (12022): Found design unit 1: REG-Behavior File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/REG.vhd Line: 9
-    Info (12023): Found entity 1: REG File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/REG.vhd Line: 3
+    Info (12022): Found design unit 1: REG-Behavior File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 9
+    Info (12023): Found entity 1: REG File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 3
 Info (12021): Found 2 design units, including 1 entities, in source file d_1to8.vhd
-    Info (12022): Found design unit 1: D_1TO8-Behavior File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_1TO8.vhd Line: 9
-    Info (12023): Found entity 1: D_1TO8 File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_1TO8.vhd Line: 3
+    Info (12022): Found design unit 1: D_1TO8-Behavior File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_1TO8.vhd Line: 9
+    Info (12023): Found entity 1: D_1TO8 File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_1TO8.vhd Line: 3
 Info (12021): Found 2 design units, including 1 entities, in source file d_2to8.vhd
-    Info (12022): Found design unit 1: D_2TO8-Behavior File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_2TO8.vhd Line: 9
-    Info (12023): Found entity 1: D_2TO8 File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_2TO8.vhd Line: 3
+    Info (12022): Found design unit 1: D_2TO8-Behavior File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_2TO8.vhd Line: 9
+    Info (12023): Found entity 1: D_2TO8 File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_2TO8.vhd Line: 3
 Info (12021): Found 2 design units, including 1 entities, in source file d_3to8.vhd
-    Info (12022): Found design unit 1: D_3TO8-Behavior File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_3TO8.vhd Line: 9
-    Info (12023): Found entity 1: D_3TO8 File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_3TO8.vhd Line: 3
+    Info (12022): Found design unit 1: D_3TO8-Behavior File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_3TO8.vhd Line: 9
+    Info (12023): Found entity 1: D_3TO8 File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_3TO8.vhd Line: 3
 Info (12021): Found 2 design units, including 1 entities, in source file d_4to8.vhd
-    Info (12022): Found design unit 1: D_4TO8-Behavior File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_4TO8.vhd Line: 9
-    Info (12023): Found entity 1: D_4TO8 File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/D_4TO8.vhd Line: 3
+    Info (12022): Found design unit 1: D_4TO8-Behavior File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_4TO8.vhd Line: 9
+    Info (12023): Found entity 1: D_4TO8 File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/D_4TO8.vhd Line: 3
 Info (12127): Elaborating entity "main" for the top level hierarchy
-Warning (10541): VHDL Signal Declaration warning at OI.vhd(11): used implicit default value for signal "Done" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 11
-Warning (10541): VHDL Signal Declaration warning at OI.vhd(18): used implicit default value for signal "LEDG" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-Warning (10873): Using initial value X (don't care) for net "LEDR[13..10]" at OI.vhd(17) File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-Warning (10873): Using initial value X (don't care) for net "LEDR[8]" at OI.vhd(17) File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-Info (12128): Elaborating entity "REG" for hierarchy "REG:REGISTRADOR_instance" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 64
-Info (12128): Elaborating entity "buff_tri" for hierarchy "buff_tri:BUFFER_TRI_STATE_REG_instance" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 65
-Info (12128): Elaborating entity "D_1TO8" for hierarchy "D_1TO8:DECODER_1TO8_instance" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 71
-Info (12128): Elaborating entity "D_2TO8" for hierarchy "D_2TO8:DECODER_2TO8_instance" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 72
-Info (12128): Elaborating entity "D_3TO8" for hierarchy "D_3TO8:DECODER_3TO8_instance" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 73
-Info (12128): Elaborating entity "D_4TO8" for hierarchy "D_4TO8:DECODER_4TO8_instance" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 74
-Warning (13027): Removed fan-outs from the following always-disabled I/O buffers
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[0]" to the node "LEDR[0]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[1]" to the node "LEDR[1]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[2]" to the node "LEDR[2]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[3]" to the node "LEDR[3]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[4]" to the node "LEDR[4]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[5]" to the node "LEDR[5]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[6]" to the node "LEDR[6]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13028): Removed fan-out from the always-disabled I/O buffer "buff_tri:BUFFER_TRI_STATE_REG_instance|saida[7]" to the node "LEDR[7]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-Warning (13050): Open-drain buffer(s) that do not directly drive top-level pin(s) are removed
-    Warning (13051): Converted the fanout from the open-drain buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[5]" to the node "REG:REGISTRADOR_instance|R1" into a wire File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13051): Converted the fanout from the open-drain buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[7]" to the node "REG:REGISTRADOR_instance|R1" into a wire File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
+Warning (10541): VHDL Signal Declaration warning at OI.vhd(11): used implicit default value for signal "Done" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 11
+Warning (10541): VHDL Signal Declaration warning at OI.vhd(15): used implicit default value for signal "Hex3" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+Warning (10541): VHDL Signal Declaration warning at OI.vhd(18): used implicit default value for signal "LEDG" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+Warning (10873): Using initial value X (don't care) for net "LEDR[14..4]" at OI.vhd(17) File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+Info (12128): Elaborating entity "REG" for hierarchy "REG:REGISTRADOR_instance" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 67
+Info (12128): Elaborating entity "buff_tri" for hierarchy "buff_tri:BUFFER_TRI_STATE_REG_instance" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 68
+Info (12128): Elaborating entity "D_1TO8" for hierarchy "D_1TO8:DECODER_1TO8_instance" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 74
+Info (12128): Elaborating entity "D_2TO8" for hierarchy "D_2TO8:DECODER_2TO8_instance" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 75
+Info (12128): Elaborating entity "D_3TO8" for hierarchy "D_3TO8:DECODER_3TO8_instance" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 76
+Info (12128): Elaborating entity "D_4TO8" for hierarchy "D_4TO8:DECODER_4TO8_instance" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 77
 Warning (13046): Tri-state node(s) do not directly drive top-level pin(s)
-    Warning (13047): Converted the fan-out from the tri-state buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[0]" to the node "REG:REGISTRADOR_instance|R1" into an OR gate File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13047): Converted the fan-out from the tri-state buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[1]" to the node "REG:REGISTRADOR_instance|R1" into an OR gate File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13047): Converted the fan-out from the tri-state buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[2]" to the node "REG:REGISTRADOR_instance|R1" into an OR gate File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13047): Converted the fan-out from the tri-state buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[3]" to the node "REG:REGISTRADOR_instance|R1" into an OR gate File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13047): Converted the fan-out from the tri-state buffer "buff_tri:BUFFER_TRI_STATE_D2_instance|saida[4]" to the node "REG:REGISTRADOR_instance|R1" into an OR gate File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
-    Warning (13047): Converted the fan-out from the tri-state buffer "buff_tri:BUFFER_TRI_STATE_D1_instance|saida[6]" to the node "REG:REGISTRADOR_instance|R1" into an OR gate File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/BUFF_TRI.vhd Line: 7
+    Warning (13048): Converted tri-state node "BUSS[7]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[6]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[5]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[4]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[3]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[2]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[1]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
+    Warning (13048): Converted tri-state node "BUSS[0]" into a selector File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/REG.vhd Line: 6
 Warning (13024): Output pins are stuck at VCC or GND
-    Warning (13410): Pin "Done" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 11
-    Warning (13410): Pin "Hex3[6]" is stuck at VCC File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 15
-    Warning (13410): Pin "Hex3[2]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 15
-    Warning (13410): Pin "Hex3[1]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 15
-    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-    Warning (13410): Pin "LEDR[10]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-    Warning (13410): Pin "LEDR[11]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-    Warning (13410): Pin "LEDR[12]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-    Warning (13410): Pin "LEDR[13]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-    Warning (13410): Pin "LEDR[17]" is stuck at VCC File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 17
-    Warning (13410): Pin "LEDG[0]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[1]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[2]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[3]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[4]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[5]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[6]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[7]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LEDG[8]" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 18
-    Warning (13410): Pin "LCD_RW" is stuck at GND File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 20
+    Warning (13410): Pin "Done" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 11
+    Warning (13410): Pin "Hex1[2]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 13
+    Warning (13410): Pin "Hex3[6]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "Hex3[5]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "Hex3[4]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "Hex3[3]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "Hex3[2]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "Hex3[1]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "Hex3[0]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 15
+    Warning (13410): Pin "LEDR[4]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[5]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[6]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[7]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[8]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[9]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[10]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[11]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[12]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[13]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[14]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDR[17]" is stuck at VCC File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 17
+    Warning (13410): Pin "LEDG[0]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[1]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[2]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[3]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[4]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[5]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[6]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[7]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LEDG[8]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 18
+    Warning (13410): Pin "LCD_DATA[7]" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 81
+    Warning (13410): Pin "LCD_RW" is stuck at GND File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 20
 Info (286030): Timing-Driven Synthesis is running
 Warning (20013): Ignored 407 assignments for entity "DE2_115" -- entity does not exist in design
     Warning (20014): Assignment for entity set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to AUD_ADCDAT -entity DE2_115 was ignored
@@ -848,31 +859,31 @@ Warning (20013): Ignored 407 assignments for entity "DE2_115" -- entity does not
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
 Warning (21074): Design contains 17 input pin(s) that do not drive logic
-    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[10]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[11]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[12]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[13]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[14]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[15]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[16]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-    Warning (15610): No output dependent on input pin "SW[17]" File: C:/Users/23012419/Downloads/Editor_no_LC/Mensagem no LCD/OI.vhd Line: 8
-Info (21057): Implemented 357 device resources after synthesis - the final resource count might be different
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[10]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[11]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[12]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[13]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[14]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[15]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[16]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+    Warning (15610): No output dependent on input pin "SW[17]" File: C:/Users/23012419/Desktop/Morse_Translator 1.0/Morse_Translator 1.0/OI.vhd Line: 8
+Info (21057): Implemented 354 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 23 input pins
     Info (21059): Implemented 67 output pins
-    Info (21061): Implemented 267 logic cells
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 471 warnings
-    Info: Peak virtual memory: 4936 megabytes
-    Info: Processing ended: Wed Dec 11 13:15:54 2024
+    Info (21061): Implemented 264 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 473 warnings
+    Info: Peak virtual memory: 4907 megabytes
+    Info: Processing ended: Wed Dec 11 14:39:15 2024
     Info: Elapsed time: 00:00:18
-    Info: Total CPU time (on all processors): 00:00:06
+    Info: Total CPU time (on all processors): 00:00:05
 
 
